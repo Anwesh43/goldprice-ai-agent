@@ -22,10 +22,20 @@ def getFuturePrices(symbol : str):
     print(f"Calling getFuturePrices tool {symbol}")
     return goldpriceService.getFuturePrices(symbol=symbol)
 
+def writeHTML(htmlStr : str, fileName : str):
+    print(f"Calling writeHTML to {fileName}")
+    with open(fileName, "w") as f:
+        f.write(htmlStr)
+    return {
+        "status": "success",
+        "message": f"Writing html to {fileName}"
+    }
+
 def getTools():
     tools = []
     tools.append(getPrices)
     tools.append(getSymbolPrice)
     tools.append(getCaratPrices)
     tools.append(getFuturePrices)
+    tools.append(writeHTML)
     return tools 
