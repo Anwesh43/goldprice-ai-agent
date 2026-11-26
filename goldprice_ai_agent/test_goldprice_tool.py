@@ -1,4 +1,4 @@
-from tools.goldprice_tools import getPriceHistoryOfSymbol, getCaratPrices, getPrices, getSymbolPrice
+from tools.goldprice_tools import getFuturePrices, getCaratPrices, getPrices, getSymbolPrice
 from typing import Dict 
 import json
 
@@ -14,5 +14,5 @@ if __name__ == "__main__":
         symbol = prices[0]["symbol"]
         writeFile(f"test_prices_{symbol}.json", getSymbolPrice(symbolId=symbol))
         #YYYY-MM-DD
-        writeFile(f"test_price_history_{symbol}.json", getPriceHistoryOfSymbol(symboldId=symbol, fromDate="2024-11-30", toDate="2025-11-20"))
+        writeFile(f"test_price_futures_{symbol}.json", getFuturePrices(symbol=symbol))
     writeFile("test_carat_inr.json", getCaratPrices(currency="INR"))

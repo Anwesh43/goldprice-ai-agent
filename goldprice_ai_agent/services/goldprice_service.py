@@ -69,3 +69,10 @@ class GoldPriceService:
             return response
         except Exception as e:
             return self._handleError(e)
+
+    def getFuturePrices(self, symbol : str):
+        try:
+            response = self.client.getCall(f"futures/{symbol}", headers=self.headers)
+            return response
+        except Exception as e:
+            return self._handleError(e)
