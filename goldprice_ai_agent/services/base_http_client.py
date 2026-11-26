@@ -9,4 +9,4 @@ class BaseHTTPClient:
     def getCall(self, endpoint : str, qpParams : Dict = {}, headers : Dict = {}):
         response = requests.get(f"{self.baseURL}/{endpoint}?{urlencode(qpParams)}", headers = headers)
         response.raise_for_status()
-        response.json()  
+        return response.json()  
