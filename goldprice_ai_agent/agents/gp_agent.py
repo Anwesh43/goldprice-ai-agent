@@ -1,9 +1,9 @@
 from pydantic_ai import Agent 
 from tools.goldprice_tools import getTools 
 from prompts.gp_prompt import SYSTEM_PROMPT
-from dotenv import load_dotnev 
+from dotenv import load_dotenv 
 
-load_dotnev()
+load_dotenv()
 
 agent = Agent(
     model = 'openai:gpt-5.2',
